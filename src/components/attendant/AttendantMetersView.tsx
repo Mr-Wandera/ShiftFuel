@@ -5,7 +5,8 @@ import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 import { MeterReading } from '../../types';
 import { api } from '../../api/client';
-import { Fuel, CheckCircle2, AlertCircle, Save, Lock } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Fuel, CheckCircle2, AlertCircle, Save, Lock, ArrowRight, Gauge } from 'lucide-react';
 
 export const AttendantMetersView: React.FC = () => {
   const { activeShiftData, refreshData } = useAuth();
@@ -72,7 +73,7 @@ export const AttendantMetersView: React.FC = () => {
   const isLocked = shift.status === 'LOCKED';
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -117,38 +118,98 @@ export const AttendantMetersView: React.FC = () => {
 
       <form onSubmit={handleSaveMetersSubmit}>
         <Card title="Nozzle Register Closing Table" subtitle="Ensure closing meter value is >= opening reading.">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-300 font-mono">
-              <thead className="bg-slate-950 text-slate-400 font-semibold uppercase text-[10px] tracking-wider border-b border-slate-800 font-sans">
-                <tr>
-                  <th className="py-2.5 px-3">Pump & Nozzle</th>
-                  <th className="py-2.5 px-3">Fuel Type</th>
-                  <th className="py-2.5 px-3">Tariff (KSh)</th>
-                  <th className="py-2.5 px-3">Opening Reading</th>
-                  <th className="py-2.5 px-3">Closing Reading</th>
-                  <th className="py-2.5 px-3">Volume Sold</th>
-                  <th className="py-2.5 px-3 text-right">Expected Revenue</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/60">
-                {initialReadings.map((mr) => {
-                  const closingVal = getMeterClosingValue(mr);
-                  const volumeSold = Math.max(0, closingVal - mr.opening_reading);
-                  const lineRevenue = volumeSold * mr.unit_price;
+          <div className="space-y-4">
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300 font-mono">
+                <thead className="bg-slate-950 text-slate-400 font-semibold uppercase text-[10px] tracking-wider border-b border-slate-800 font-sans">
+                  <tr>
+                    <th className="py-3 px-3">Pump & Nozzle</th>
+                    <th className="py-3 px-3">Fuel Type</th>
+                    <th className="py-3 px-3">Tariff (KSh/L)</th>
+                    <th className="py-3 px-3">Opening Reading</th>
+                    <th className="py-3 px-3">Closing Reading</th>
+                    <th className="py-3 px-3">Volume Sold</th>
+                    <th className="py-3 px-3 text-right">Expected Revenue</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60">
+                  {initialReadings.map((mr) => {
+                    const closingVal = getMeterClosingValue(mr);
+                    const volumeSold = Math.max(0, closingVal - mr.opening_reading);
+                    const lineRevenue = volumeSold * mr.unit_price;
 
-                  return (
-                    <tr key={mr.id} className="hover:bg-slate-800/40">
-                      <td className="py-3 px-3 font-bold text-slate-100 font-sans">
-                        {mr.pump_id} — {mr.nozzle_name}
-                      </td>
-                      <td className="py-3 px-3 font-sans">
-                        <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 font-bold text-amber-400 text-[10px]">
-                          {mr.fuel_type}
-                        </span>
-                      </td>
-                      <td className="py-3 px-3 text-slate-400">KSh {mr.unit_price.toFixed(2)}</td>
-                      <td className="py-3 px-3 text-slate-400">{mr.opening_reading.toFixed(1)}</td>
-                      <td className="py-3 px-3">
+                    return (
+                      <tr key={mr.id} className="hover:bg-slate-900/50 transition-colors">
+                        <td className="py-3.5 px-3 font-bold text-slate-100 font-sans">
+                          <div className="flex items-center gap-2">
+                            <Fuel className="w-4 h-4 text-amber-500 shrink-0" />
+                            <span>{mr.pump_id} — {mr.nozzle_name}</span>
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-3 font-sans">
+                          <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-bold text-[10px]">
+                            {mr.fuel_type}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-3 text-slate-400">KSh {mr.unit_price.toFixed(2)}</td>
+                        <td className="py-3.5 px-3">
+                          <span className="inline-block px-2.5 py-1 rounded bg-slate-950 border border-slate-800 font-bold text-slate-300">
+                            {mr.opening_reading.toFixed(1)}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-3">
+                          <input
+                            type="number"
+                            step="0.1"
+                            disabled={isLocked}
+                            min={mr.opening_reading}
+                            value={closingVal}
+                            onChange={(e) => handleReadingChange(mr.id, parseFloat(e.target.value) || 0)}
+                            className="w-36 bg-slate-950 border border-amber-500/40 rounded-lg p-2 font-mono font-extrabold text-amber-300 text-sm focus:ring-2 focus:ring-amber-500"
+                          />
+                        </td>
+                        <td className="py-3.5 px-3">
+                          <span className="font-extrabold text-amber-400 text-sm">
+                            {volumeSold.toFixed(1)} <span className="text-xs font-normal text-slate-400">L</span>
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-3 text-right font-extrabold text-emerald-400 text-sm">
+                          KSh {lineRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile / Tablet Card View */}
+            <div className="block md:hidden space-y-3">
+              {initialReadings.map((mr) => {
+                const closingVal = getMeterClosingValue(mr);
+                const volumeSold = Math.max(0, closingVal - mr.opening_reading);
+                const lineRevenue = volumeSold * mr.unit_price;
+
+                return (
+                  <div key={mr.id} className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3 font-mono">
+                    <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
+                      <div className="flex items-center gap-2">
+                        <Fuel className="w-4 h-4 text-amber-500" />
+                        <span className="font-bold text-slate-100 font-sans text-sm">{mr.pump_id} — {mr.nozzle_name}</span>
+                      </div>
+                      <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-bold text-[10px] font-sans">
+                        {mr.fuel_type} @ KSh {mr.unit_price.toFixed(2)}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 text-xs">
+                      <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                        <span className="text-[10px] text-slate-500 font-sans uppercase block">Opening Reading</span>
+                        <span className="font-bold text-slate-200 text-sm mt-0.5 block">{mr.opening_reading.toFixed(1)}</span>
+                      </div>
+                      <div className="bg-slate-900 p-2.5 rounded-lg border border-amber-500/30">
+                        <span className="text-[10px] text-amber-400 font-sans uppercase block">Closing Reading</span>
                         <input
                           type="number"
                           step="0.1"
@@ -156,18 +217,27 @@ export const AttendantMetersView: React.FC = () => {
                           min={mr.opening_reading}
                           value={closingVal}
                           onChange={(e) => handleReadingChange(mr.id, parseFloat(e.target.value) || 0)}
-                          className="w-32 bg-slate-950 border border-slate-700/80 rounded-lg p-1.5 font-mono font-bold text-slate-100 text-xs focus:ring-2 focus:ring-amber-500"
+                          className="w-full bg-slate-950 border border-amber-500/50 rounded p-1 font-mono font-bold text-amber-300 text-sm mt-0.5"
                         />
-                      </td>
-                      <td className="py-3 px-3 font-bold text-amber-400">{volumeSold.toFixed(1)} L</td>
-                      <td className="py-3 px-3 text-right font-extrabold text-emerald-400 text-sm">
-                        KSh {lineRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-between items-center pt-2 border-t border-slate-800 text-xs">
+                      <div>
+                        <span className="text-slate-500 font-sans text-[10px] block">Volume Sold</span>
+                        <span className="font-bold text-amber-400 text-sm">{volumeSold.toFixed(1)} L</span>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-slate-500 font-sans text-[10px] block">Expected Sales</span>
+                        <span className="font-extrabold text-emerald-400 text-sm">
+                          KSh {lineRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           <div className="mt-6 flex justify-end border-t border-slate-800/80 pt-4">
@@ -178,6 +248,7 @@ export const AttendantMetersView: React.FC = () => {
           </div>
         </Card>
       </form>
-    </div>
+    </motion.div>
   );
 };
+

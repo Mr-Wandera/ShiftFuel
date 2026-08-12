@@ -74,9 +74,9 @@ export const SupervisorView: React.FC = () => {
   const fetchAuditLogs = async (shiftId: string) => {
     try {
       const logs = await api.getAuditLogs(shiftId);
-      setAuditLogs(logs || []);
+      setAuditLogs(Array.isArray(logs) ? logs : []);
     } catch {
-      // ignore
+      setAuditLogs([]);
     }
   };
 
@@ -740,9 +740,9 @@ export const SupervisorView: React.FC = () => {
 
               {/* Audit Log History List */}
               <div className="mt-4 pt-3 border-t border-slate-100 text-xs">
-                <span className="font-semibold text-slate-800 block mb-2">Shift Audit Trail ({auditLogs.length})</span>
+                <span className="font-semibold text-slate-800 block mb-2">Shift Audit Trail ({(Array.isArray(auditLogs) ? auditLogs : []).length})</span>
                 <div className="space-y-2 max-h-40 overflow-y-auto">
-                  {auditLogs.map((log) => (
+                  {(Array.isArray(auditLogs) ? auditLogs : []).map((log) => (
                     <div key={log.id} className="p-2 bg-slate-50 rounded border border-slate-200 text-[11px]">
                       <div className="flex justify-between items-center text-slate-900 font-medium">
                         <span>{log.field_name}: <span className="line-through text-rose-600">{log.original_value}</span> → <span className="text-emerald-700 font-bold">{log.corrected_value}</span></span>

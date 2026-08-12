@@ -4,6 +4,7 @@ import { Card } from '../common/Card';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 import { api } from '../../api/client';
+import { motion } from 'motion/react';
 import { Receipt, CheckCircle2, AlertCircle, XCircle, Check } from 'lucide-react';
 
 export const SupervisorExpensesView: React.FC = () => {
@@ -92,7 +93,7 @@ export const SupervisorExpensesView: React.FC = () => {
   const isLocked = shift.status === 'LOCKED';
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {message && (
         <div
           className={`p-4 rounded-xl text-xs font-medium flex items-center gap-2 ${
@@ -282,6 +283,6 @@ export const SupervisorExpensesView: React.FC = () => {
           </Card>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

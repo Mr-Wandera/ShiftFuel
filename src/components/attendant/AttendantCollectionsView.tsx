@@ -4,6 +4,7 @@ import { Card } from '../common/Card';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 import { api } from '../../api/client';
+import { motion } from 'motion/react';
 import { ClipboardCheck, Calculator, CheckCircle2, AlertCircle, Lock, DollarSign, Smartphone, CreditCard, MessageSquare } from 'lucide-react';
 
 export const AttendantCollectionsView: React.FC = () => {
@@ -83,7 +84,7 @@ export const AttendantCollectionsView: React.FC = () => {
   const isLocked = shift.status === 'LOCKED';
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {/* Header Banner */}
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -285,6 +286,6 @@ export const AttendantCollectionsView: React.FC = () => {
           </div>
         </div>
       </form>
-    </div>
+    </motion.div>
   );
 };

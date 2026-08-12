@@ -10,21 +10,19 @@ interface BadgeProps {
 export const Badge: React.FC<BadgeProps> = ({ value, className = '' }) => {
   let colorClasses = 'bg-slate-800 text-slate-300 border-slate-700';
 
-  if (value === 'BALANCED') {
+  if (value === 'BALANCED' || value === 'BALANCED') {
     colorClasses = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 font-semibold';
-  } else if (value === 'SHORT') {
+  } else if (value === 'SHORT' || value === 'SHORTAGE') {
     colorClasses = 'bg-rose-500/10 text-rose-400 border-rose-500/30 font-bold';
-  } else if (value === 'OVER') {
-    colorClasses = 'bg-sky-500/10 text-sky-400 border-sky-500/30 font-semibold';
+  } else if (value === 'OVER' || value === 'OVERAGE') {
+    colorClasses = 'bg-amber-500/10 text-amber-400 border-amber-500/30 font-semibold';
   } else if (value === 'OPEN' || value === 'IN PROGRESS') {
     colorClasses = 'bg-sky-500/10 text-sky-400 border-sky-500/30 font-bold';
-  } else if (value === 'UNDER_REVIEW') {
+  } else if (value === 'UNDER_REVIEW' || value === 'PENDING') {
     colorClasses = 'bg-amber-500/10 text-amber-400 border-amber-500/30 font-bold';
-  } else if (value === 'RECONCILED') {
-    colorClasses = 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30 font-medium';
-  } else if (value === 'APPROVED') {
+  } else if (value === 'RECONCILED' || value === 'APPROVED') {
     colorClasses = 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30 font-semibold';
-  } else if (value === 'LOCKED') {
+  } else if (value === 'LOCKED' || value === 'REJECTED') {
     colorClasses = 'bg-slate-800 text-slate-400 border-slate-700 font-medium';
   }
 

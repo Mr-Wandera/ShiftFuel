@@ -51,7 +51,7 @@ export const Header: React.FC = () => {
               {role === 'SUPERVISOR' && 'Shift Supervisor'}
               {role === 'OWNER_MANAGER' && 'Station Owner / Manager'}
             </div>
-            <div className="text-[10px] font-mono text-slate-500">{health?.station_name || 'Downtown Station FS-01'}</div>
+            <div className="text-[10px] font-sans text-slate-400 font-medium">{health?.station_name || 'Downtown Main Station'}</div>
           </div>
 
           <select

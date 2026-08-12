@@ -106,7 +106,8 @@ export const api = {
 
   async getShifts(): Promise<Shift[]> {
     const res = await fetch(`${API_BASE}/shifts`, { headers: getAuthHeaders() });
-    return handleResponse<Shift[]>(res);
+    const data = await handleResponse<Shift[]>(res);
+    return Array.isArray(data) ? data : [];
   },
 
   async getActiveShift(): Promise<ActiveShiftDetails> {
@@ -186,13 +187,17 @@ export const api = {
   async getCreditTransactions(shift_id?: string): Promise<CreditTransaction[]> {
     const query = shift_id ? `?shift_id=${encodeURIComponent(shift_id)}` : '';
     const res = await fetch(`${API_BASE}/credit${query}`, { headers: getAuthHeaders() });
-    return handleResponse<CreditTransaction[]>(res);
+    const data = await handleResponse<CreditTransaction[]>(res);
+    return Array.isArray(data) ? data : [];
   },
 
-  async getCompanyAccounts(customer_name?: string): Promise<CompanyAccount[] | CompanyAccount> {
+  async getCompanyAccounts(customer_name?: string): Promise<CompanyAccount[]> {
     const query = customer_name ? `?customer_name=${encodeURIComponent(customer_name)}` : '';
     const res = await fetch(`${API_BASE}/credit/companies${query}`, { headers: getAuthHeaders() });
-    return handleResponse<CompanyAccount[] | CompanyAccount>(res);
+    const data = await handleResponse<any>(res);
+    if (Array.isArray(data)) return data;
+    if (data && typeof data === 'object') return [data];
+    return [];
   },
 
   async addCreditPayment(data: {
@@ -222,7 +227,8 @@ export const api = {
   async getExpenses(shift_id?: string): Promise<Expense[]> {
     const query = shift_id ? `?shift_id=${encodeURIComponent(shift_id)}` : '';
     const res = await fetch(`${API_BASE}/expenses${query}`, { headers: getAuthHeaders() });
-    return handleResponse<Expense[]>(res);
+    const data = await handleResponse<Expense[]>(res);
+    return Array.isArray(data) ? data : [];
   },
 
   async updateExpenseStatus(data: {
@@ -266,7 +272,8 @@ export const api = {
   async getUsers(station_id?: string): Promise<StationUser[]> {
     const query = station_id ? `?station_id=${encodeURIComponent(station_id)}` : '';
     const res = await fetch(`${API_BASE}/station/users${query}`);
-    return handleResponse<StationUser[]>(res);
+    const data = await handleResponse<StationUser[]>(res);
+    return Array.isArray(data) ? data : [];
   },
 
   async createUser(data: Omit<StationUser, 'id'>): Promise<StationUser> {
@@ -297,7 +304,8 @@ export const api = {
   async getPumps(station_id?: string): Promise<Pump[]> {
     const query = station_id ? `?station_id=${encodeURIComponent(station_id)}` : '';
     const res = await fetch(`${API_BASE}/station/pumps${query}`);
-    return handleResponse<Pump[]>(res);
+    const data = await handleResponse<Pump[]>(res);
+    return Array.isArray(data) ? data : [];
   },
 
   async createPump(data: Omit<Pump, 'id'>): Promise<Pump> {
@@ -328,7 +336,8 @@ export const api = {
   async getFuelTypes(station_id?: string): Promise<FuelType[]> {
     const query = station_id ? `?station_id=${encodeURIComponent(station_id)}` : '';
     const res = await fetch(`${API_BASE}/station/fuel-types${query}`);
-    return handleResponse<FuelType[]>(res);
+    const data = await handleResponse<FuelType[]>(res);
+    return Array.isArray(data) ? data : [];
   },
 
   async createFuelType(data: Omit<FuelType, 'id'>): Promise<FuelType> {
@@ -404,12 +413,14 @@ export const api = {
 
   async getAuditLogs(shift_id: string): Promise<any[]> {
     const res = await fetch(`${API_BASE}/shifts/audit-logs?shift_id=${encodeURIComponent(shift_id)}`);
-    return handleResponse<any[]>(res);
+    const data = await handleResponse<any[]>(res);
+    return Array.isArray(data) ? data : [];
   },
 
   async getSystemAuditLogs(): Promise<any[]> {
     const res = await fetch(`${API_BASE}/shifts/audit-logs?shift_id=ALL`);
-    return handleResponse<any[]>(res);
+    const data = await handleResponse<any[]>(res);
+    return Array.isArray(data) ? data : [];
   },
 
   async getFuelPrices(station_id?: string): Promise<any[]> {

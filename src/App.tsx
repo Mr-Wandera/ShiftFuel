@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Shell } from './components/layout/Shell';
+import { motion, AnimatePresence } from 'motion/react';
 
 // Attendant Views
 import { AttendantReconciliationView } from './components/attendant/AttendantReconciliationView';
@@ -96,7 +97,17 @@ function AppContent() {
 
   return (
     <Shell activeTab={activeTab} setActiveTab={setActiveTab}>
-      {renderView()}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`${role}-${activeTab}`}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
+        >
+          {renderView()}
+        </motion.div>
+      </AnimatePresence>
     </Shell>
   );
 }

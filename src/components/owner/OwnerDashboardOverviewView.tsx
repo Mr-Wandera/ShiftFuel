@@ -3,6 +3,7 @@ import { Card } from '../common/Card';
 import { Badge } from '../common/Badge';
 import { api } from '../../api/client';
 import { OwnerDashboardData, CreditTransaction } from '../../types';
+import { motion } from 'motion/react';
 import {
   TrendingUp,
   DollarSign,
@@ -45,9 +46,18 @@ export const OwnerDashboardOverviewView: React.FC = () => {
 
   if (loading && !data) {
     return (
-      <div className="flex items-center justify-center p-12 text-slate-500 font-medium text-sm">
-        <RefreshCw className="w-5 h-5 animate-spin mr-2 text-amber-500" />
-        Loading Executive Dashboard...
+      <div className="space-y-6 animate-pulse">
+        <div className="h-20 bg-slate-900/80 rounded-xl border border-slate-800" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="h-28 bg-slate-900/80 rounded-xl border border-slate-800" />
+          <div className="h-28 bg-slate-900/80 rounded-xl border border-slate-800" />
+          <div className="h-28 bg-slate-900/80 rounded-xl border border-slate-800" />
+          <div className="h-28 bg-slate-900/80 rounded-xl border border-slate-800" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="h-40 bg-slate-900/80 rounded-xl border border-slate-800" />
+          <div className="h-40 bg-slate-900/80 rounded-xl border border-slate-800" />
+        </div>
       </div>
     );
   }
@@ -79,7 +89,7 @@ export const OwnerDashboardOverviewView: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {/* Header Bar */}
       <Card>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -420,6 +430,6 @@ export const OwnerDashboardOverviewView: React.FC = () => {
           </div>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 };

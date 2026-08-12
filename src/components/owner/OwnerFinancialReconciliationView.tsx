@@ -3,6 +3,7 @@ import { Card } from '../common/Card';
 import { Badge } from '../common/Badge';
 import { api } from '../../api/client';
 import { OwnerDashboardData, VarianceHistoryItem } from '../../types';
+import { motion } from 'motion/react';
 import { Filter, RefreshCw, FileSpreadsheet, Gauge } from 'lucide-react';
 
 export const OwnerFinancialReconciliationView: React.FC = () => {
@@ -59,7 +60,7 @@ export const OwnerFinancialReconciliationView: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {/* Header Bar */}
       <Card>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -170,6 +171,6 @@ export const OwnerFinancialReconciliationView: React.FC = () => {
           </table>
         </div>
       </Card>
-    </div>
+    </motion.div>
   );
 };

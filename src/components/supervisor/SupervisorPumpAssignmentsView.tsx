@@ -84,8 +84,8 @@ export const SupervisorPumpAssignmentsView: React.FC = () => {
         api.getAuditLogs(shiftId).catch(() => []),
       ]);
 
-      setAssignments(fetchedAssignments);
-      setAuditLogs(fetchedLogs.filter((l) => l.entity_type === 'PUMP_ASSIGNMENT'));
+      setAssignments(Array.isArray(fetchedAssignments) ? fetchedAssignments : []);
+      setAuditLogs(Array.isArray(fetchedLogs) ? fetchedLogs.filter((l) => l.entity_type === 'PUMP_ASSIGNMENT') : []);
 
       // Map active assignments to input state per pump
       const newState: Record<string, { attendant_name: string; user_id?: string; is_custom_name: boolean }> = {};
@@ -493,7 +493,7 @@ export const SupervisorPumpAssignmentsView: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/60 bg-slate-900/40">
-                {auditLogs.map((log) => (
+                {(Array.isArray(auditLogs) ? auditLogs : []).map((log) => (
                   <tr key={log.id} className="hover:bg-slate-900/80 transition-colors">
                     <td className="p-3 text-slate-400 text-[11px]">
                       {new Date(log.timestamp).toLocaleString()}

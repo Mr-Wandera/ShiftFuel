@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card } from '../common/Card';
 import { Button } from '../common/Button';
 import { api } from '../../api/client';
+import { motion } from 'motion/react';
 import { DollarSign, CheckCircle2, AlertCircle, RefreshCw, Fuel, Calendar } from 'lucide-react';
 
 interface FuelPriceRecord {
@@ -79,7 +80,7 @@ export const OwnerPriceManagementView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {/* Header Bar */}
       <Card>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -206,6 +207,6 @@ export const OwnerPriceManagementView: React.FC = () => {
           </Button>
         </form>
       </Card>
-    </div>
+    </motion.div>
   );
 };

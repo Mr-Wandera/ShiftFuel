@@ -11,7 +11,6 @@ import {
   PlusCircle,
   Settings,
   Fuel,
-  CheckCircle2,
   DollarSign,
   ShieldCheck,
   UserCheck,
@@ -78,8 +77,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
               <span className="text-lg font-extrabold tracking-tight text-white block leading-none">
                 SHIFT<span className="text-amber-500">FUEL</span>
               </span>
-              <span className="text-[10px] text-slate-400 font-mono tracking-wider block mt-0.5 uppercase">
-                Station OS v1.0
+              <span className="text-[10px] text-slate-400 font-sans tracking-wider block mt-0.5 uppercase font-medium">
+                Fuel Station Operations
               </span>
             </div>
           </div>
@@ -141,18 +140,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
         </div>
       </div>
 
-      {/* Footer System Diagnostics */}
-      <div className="p-4 border-t border-slate-800/80 text-[11px] text-slate-400 font-mono space-y-1 bg-slate-950/80">
-        <div className="flex justify-between items-center">
-          <span className="text-slate-400">Rest API:</span>
-          <span className="text-emerald-400 font-semibold flex items-center gap-1">
-            <CheckCircle2 className="w-3 h-3 text-emerald-400" /> Online
-          </span>
+      {/* Clean Station Branding Footer */}
+      <div className="p-4 border-t border-slate-800/80 text-xs text-slate-400 bg-slate-950/80 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+          <span className="font-medium text-slate-300">{health?.station_name || 'ShiftFuel Station #1'}</span>
         </div>
-        <div className="flex justify-between items-center text-[10px]">
-          <span className="text-slate-400">Station: #{health?.station_id || 'STATION-01'}</span>
-          <span className="text-slate-400">v{health?.version || '1.0.0'}</span>
-        </div>
+        <span className="text-[10px] text-slate-500 font-mono uppercase">SHIFTfuel</span>
       </div>
     </aside>
   );

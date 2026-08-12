@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Card } from '../common/Card';
 import { api } from '../../api/client';
+import { motion } from 'motion/react';
 import { ShieldAlert, RefreshCw, Search, FileText } from 'lucide-react';
 
 export const OwnerAuditLogsView: React.FC = () => {
@@ -27,19 +28,21 @@ export const OwnerAuditLogsView: React.FC = () => {
     fetchLogs();
   }, []);
 
-  const filteredLogs = logs.filter((log) => {
+  const logsList = Array.isArray(logs) ? logs : [];
+
+  const filteredLogs = logsList.filter((log) => {
     if (!searchTerm) return true;
     const term = searchTerm.toLowerCase();
     return (
-      log.field_name.toLowerCase().includes(term) ||
-      log.user.toLowerCase().includes(term) ||
-      log.reason.toLowerCase().includes(term) ||
+      (log.field_name && log.field_name.toLowerCase().includes(term)) ||
+      (log.user && log.user.toLowerCase().includes(term)) ||
+      (log.reason && log.reason.toLowerCase().includes(term)) ||
       (log.shift_id && log.shift_id.toLowerCase().includes(term))
     );
   });
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {/* Header Bar */}
       <Card>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -119,6 +122,6 @@ export const OwnerAuditLogsView: React.FC = () => {
           </table>
         </div>
       </Card>
-    </div>
+    </motion.div>
   );
 };

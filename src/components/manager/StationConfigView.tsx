@@ -4,6 +4,7 @@ import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 import { api } from '../../api/client';
 import { Station, StationUser, Pump, FuelType, ShiftConfig } from '../../types';
+import { motion } from 'motion/react';
 import { Building2, Fuel, Users, Clock, Settings, Plus, Trash2, CheckCircle, AlertCircle, Edit2, Shield } from 'lucide-react';
 
 export const StationConfigView: React.FC = () => {
@@ -250,7 +251,7 @@ export const StationConfigView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-2xs">
         <div>
@@ -701,6 +702,6 @@ export const StationConfigView: React.FC = () => {
           </form>
         </Card>
       )}
-    </div>
+    </motion.div>
   );
 };

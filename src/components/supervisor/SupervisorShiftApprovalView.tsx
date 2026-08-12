@@ -4,6 +4,7 @@ import { Card } from '../common/Card';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 import { api } from '../../api/client';
+import { motion } from 'motion/react';
 import { Lock, ShieldCheck, CheckCircle2, AlertTriangle, RefreshCw, FileText, Check } from 'lucide-react';
 
 export const SupervisorShiftApprovalView: React.FC = () => {
@@ -55,7 +56,7 @@ export const SupervisorShiftApprovalView: React.FC = () => {
   const pendingExpensesCount = expenses.filter((e) => e.status === 'PENDING').length;
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {message && (
         <div
           className={`p-4 rounded-xl text-xs font-medium flex items-center gap-2 ${
@@ -212,6 +213,7 @@ export const SupervisorShiftApprovalView: React.FC = () => {
           </div>
         </div>
       </Card>
-    </div>
+    </motion.div>
   );
 };
+

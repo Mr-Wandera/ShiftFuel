@@ -4,6 +4,7 @@ import { Card } from '../common/Card';
 import { Button } from '../common/Button';
 import { api } from '../../api/client';
 import { CreditTransaction, CompanyAccount } from '../../types';
+import { motion } from 'motion/react';
 import { CreditCard, Building2, CheckCircle2, AlertCircle, DollarSign } from 'lucide-react';
 
 export const SupervisorCreditSalesView: React.FC = () => {
@@ -116,7 +117,7 @@ export const SupervisorCreditSalesView: React.FC = () => {
   const isLocked = shift?.status === 'LOCKED';
 
   return (
-    <div className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {message && (
         <div
           className={`p-4 rounded-xl text-xs font-medium flex items-center gap-2 ${
@@ -376,6 +377,6 @@ export const SupervisorCreditSalesView: React.FC = () => {
           </form>
         </Card>
       </div>
-    </div>
+    </motion.div>
   );
 };
